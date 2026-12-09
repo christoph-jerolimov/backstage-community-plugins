@@ -21,4 +21,4 @@
  */
 
 export { appModuleDracula as default, draculaThemeExtension } from './module';
-export { draculaTheme, draculaColors } from './theme';
+export { draculaBuiStyles, draculaColors, draculaTheme } from './theme';

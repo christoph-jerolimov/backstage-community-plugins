@@ -94,3 +94,39 @@ export const draculaTheme = createUnifiedTheme({
     apis: pageTheme([c.cyan, c.green], shapes.wave2),
   },
 });
+
+/**
+ * Overrides for the Backstage UI (BUI) color variables. They apply whenever
+ * the Dracula theme is active, which sets `data-theme-name="dracula"` on the
+ * document body.
+ */
+export const draculaBuiStyles = `
+body[data-theme-name='dracula'] {
+  --bui-ring: ${c.purple};
+  --bui-scrollbar: ${c.background};
+  --bui-scrollbar-thumb: ${c.currentLine};
+
+  --bui-bg-app: ${c.background};
+  --bui-bg-neutral-1: ${c.currentLine};
+  --bui-bg-neutral-2: #4d5066;
+  --bui-bg-neutral-3: #565970;
+  --bui-bg-neutral-4: #5f627a;
+
+  --bui-fg-primary: ${c.foreground};
+  --bui-fg-secondary: #bfbfd0;
+  --bui-fg-disabled: ${c.comment};
+  --bui-fg-positive: ${c.green};
+  --bui-fg-negative: ${c.red};
+  --bui-fg-warning: ${c.orange};
+  --bui-fg-announcement: ${c.cyan};
+
+  --bui-border-1: ${c.comment};
+  --bui-border-2: ${c.currentLine};
+
+  --bui-accent-bg: ${c.purple};
+  --bui-accent-bg-hover: ${c.pink};
+  --bui-accent-bg-disabled: ${c.comment};
+  --bui-accent-fg: ${c.background};
+  --bui-accent-fg-disabled: ${c.currentLine};
+}
+`;

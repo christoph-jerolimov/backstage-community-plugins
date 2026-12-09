@@ -16,7 +16,7 @@
 import { UnifiedThemeProvider } from '@backstage/theme';
 import { createFrontendModule } from '@backstage/frontend-plugin-api';
 import { ThemeBlueprint } from '@backstage/plugin-app-react';
-import { draculaTheme } from './theme';
+import { draculaBuiStyles, draculaTheme } from './theme';
 
 /**
  * Adds the "Dracula" theme to the app.
@@ -31,7 +31,8 @@ export const draculaThemeExtension = ThemeBlueprint.make({
       title: 'Dracula',
       variant: 'dark',
       Provider: ({ children }) => (
-        <UnifiedThemeProvider theme={draculaTheme}>
+        <UnifiedThemeProvider theme={draculaTheme} themeName="dracula">
+          <style>{draculaBuiStyles}</style>
           {children}
         </UnifiedThemeProvider>
       ),
