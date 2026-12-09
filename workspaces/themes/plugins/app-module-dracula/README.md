@@ -2,6 +2,15 @@
 
 A frontend module for the `app` plugin that adds a [Dracula](https://draculatheme.com/) theme to Backstage apps built on the new frontend system.
 
+## Screenshots
+
+The catalog and an entity page in the Dracula theme. Screenshots of more pages are in the [e2e-Tests plugin](../e2e-Tests/screenshots).
+
+| Dracula                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------ |
+| <img src="../e2e-Tests/screenshots/dracula/catalog.png" alt="The catalog in the Dracula theme" width="400" />            |
+| <img src="../e2e-Tests/screenshots/dracula/catalog-entity.png" alt="The entity page in the Dracula theme" width="400" /> |
+
 ## Installation
 
 Add the package to your app:

@@ -8,6 +8,15 @@ The themes are meant for users who need stronger contrast:
 - Keyboard focus is shown with a thick outline.
 - Cards are outlined, and links outside of the sidebar are underlined.
 
+## Screenshots
+
+The catalog and an entity page in the High Contrast Light and High Contrast Dark themes. Screenshots of more pages are in the [e2e-Tests plugin](../e2e-Tests/screenshots).
+
+| High Contrast Light                                                                                                                              | High Contrast Dark                                                                                                                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="../e2e-Tests/screenshots/high-contrast-light/catalog.png" alt="The catalog in the High Contrast Light theme" width="400" />            | <img src="../e2e-Tests/screenshots/high-contrast-dark/catalog.png" alt="The catalog in the High Contrast Dark theme" width="400" />            |
+| <img src="../e2e-Tests/screenshots/high-contrast-light/catalog-entity.png" alt="The entity page in the High Contrast Light theme" width="400" /> | <img src="../e2e-Tests/screenshots/high-contrast-dark/catalog-entity.png" alt="The entity page in the High Contrast Dark theme" width="400" /> |
+
 ## Installation
 
 Add the package to your app:

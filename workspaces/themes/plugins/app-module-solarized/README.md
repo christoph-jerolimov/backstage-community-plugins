@@ -2,6 +2,15 @@
 
 A frontend module for the `app` plugin that adds [Solarized](https://ethanschoonover.com/solarized/) Light and Solarized Dark themes to Backstage apps built on the new frontend system.
 
+## Screenshots
+
+The catalog and an entity page in the Solarized Light and Solarized Dark themes. Screenshots of more pages are in the [e2e-Tests plugin](../e2e-Tests/screenshots).
+
+| Solarized Light                                                                                                                          | Solarized Dark                                                                                                                         |
+| ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| <img src="../e2e-Tests/screenshots/solarized-light/catalog.png" alt="The catalog in the Solarized Light theme" width="400" />            | <img src="../e2e-Tests/screenshots/solarized-dark/catalog.png" alt="The catalog in the Solarized Dark theme" width="400" />            |
+| <img src="../e2e-Tests/screenshots/solarized-light/catalog-entity.png" alt="The entity page in the Solarized Light theme" width="400" /> | <img src="../e2e-Tests/screenshots/solarized-dark/catalog-entity.png" alt="The entity page in the Solarized Dark theme" width="400" /> |
+
 ## Installation
 
 Add the package to your app:
