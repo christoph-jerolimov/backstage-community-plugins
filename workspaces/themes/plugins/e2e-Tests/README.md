@@ -10,6 +10,14 @@ There is no backend. The dev app replaces the catalog, search and notifications 
 
 ## E2E tests
 
-Run `yarn test:e2e` in the workspace root. The tests start the dev app and take a full-page screenshot of the catalog, entity, search, settings, notifications and e2e-Tests pages in the light, dark and Dracula themes.
+Run `yarn test:e2e` in the workspace root. The tests start the dev app and compare a full-page screenshot of the catalog, entity, search, settings, notifications and e2e-Tests pages in the light, dark and Dracula themes against the screenshots in [`screenshots`](./screenshots).
 
-Screenshots are saved to `screenshots/<theme>/<page>.png` in this directory and attached to the HTML report in `e2e-test-report`. Both are ignored by git.
+The screenshots are committed. After an intended visual change, run `yarn test:e2e:update` and commit the updated files. CI only compares and never writes them.
+
+To keep the comparison stable on different machines and in CI:
+
+- All text is rendered with the same bundled font (Inter) instead of the operating system's UI font.
+- The clock, time zone and locale are fixed.
+- The comparison ignores small differences, such as in font anti-aliasing.
+
+Because of that tolerance, a color change that only covers a few pixels would not fail the screenshot comparison. The tests therefore also check the main theme colors (background, text, accent, links and the sidebar indicator) directly.

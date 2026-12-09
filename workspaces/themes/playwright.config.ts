@@ -30,7 +30,23 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
 
   timeout: 30000,
-  expect: { timeout: 10000 },
+  expect: {
+    timeout: 10000,
+    toHaveScreenshot: {
+      animations: 'disabled',
+      caret: 'hide',
+      scale: 'css',
+      // Small differences in how fonts are rendered on different machines
+      // must not fail the tests, real changes to the pages still do.
+      threshold: 0.3,
+      maxDiffPixelRatio: 0.02,
+    },
+  },
+
+  // The screenshots are committed to git. Run `yarn test:e2e:update` to update
+  // them after an intended change. CI never writes them, it only compares.
+  snapshotPathTemplate: '{testDir}/../screenshots/{arg}{ext}',
+  updateSnapshots: process.env.CI ? 'none' : 'missing',
 
   reporter: [['html', { open: 'never', outputFolder: 'e2e-test-report' }]],
 
@@ -41,6 +57,9 @@ export default defineConfig({
     ...devices['Desktop Chrome'],
     baseURL: process.env.PLAYWRIGHT_URL ?? 'http://localhost:3000',
     viewport: { width: 1280, height: 800 },
+    deviceScaleFactor: 1,
+    locale: 'en-US',
+    timezoneId: 'UTC',
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
     actionTimeout: 10000,

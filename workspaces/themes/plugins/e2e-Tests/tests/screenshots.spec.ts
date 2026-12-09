@@ -21,45 +21,140 @@ import { expect, test } from '@playwright/test';
  * Backstage themes, `dracula` is registered by the Dracula app module.
  */
 const themes = [
-  { id: 'light', mode: 'light', name: 'backstage' },
-  { id: 'dark', mode: 'dark', name: 'backstage' },
-  { id: 'dracula', mode: 'dark', name: 'dracula' },
+  {
+    id: 'light',
+    mode: 'light',
+    name: 'backstage',
+    colors: {
+      background: 'rgb(245, 245, 245)',
+      text: 'rgb(0, 0, 0)',
+      accent: '#1f5493',
+      link: 'rgb(31, 84, 147)',
+      navIndicator: 'rgb(155, 240, 225)',
+    },
+  },
+  {
+    id: 'dark',
+    mode: 'dark',
+    name: 'backstage',
+    colors: {
+      background: 'rgb(51, 51, 51)',
+      text: 'rgb(255, 255, 255)',
+      accent: '#9cc9ff',
+      link: 'rgb(156, 201, 255)',
+      navIndicator: 'rgb(155, 240, 225)',
+    },
+  },
+  {
+    id: 'dracula',
+    mode: 'dark',
+    name: 'dracula',
+    colors: {
+      background: 'rgb(40, 42, 54)',
+      text: 'rgb(248, 248, 242)',
+      accent: '#bd93f9',
+      link: 'rgb(189, 147, 249)',
+      navIndicator: 'rgb(189, 147, 249)',
+    },
+  },
 ];
 
 /**
  * The pages to take screenshots of, with a text that shows that the page has
- * loaded its content.
+ * loaded its content, whether a sidebar item is selected on the page, and
+ * whether the page links to the example website.
  */
 const pages = [
-  { name: 'catalog', path: '/catalog', waitFor: 'Example Website' },
+  {
+    name: 'catalog',
+    path: '/catalog',
+    waitFor: 'Example Website',
+    navItem: true,
+    link: true,
+  },
   {
     name: 'catalog-entity',
     path: '/catalog/default/component/example-website',
     waitFor: 'The public website of the example organization.',
+    navItem: true,
+    link: false,
   },
-  { name: 'search', path: '/search?query=example', waitFor: 'Example Website' },
-  { name: 'settings', path: '/settings', waitFor: 'Appearance' },
+  {
+    name: 'search',
+    path: '/search?query=example',
+    waitFor: 'Example Website',
+    navItem: true,
+    link: true,
+  },
+  {
+    name: 'settings',
+    path: '/settings',
+    waitFor: 'Appearance',
+    navItem: true,
+    link: false,
+  },
   {
     name: 'notifications',
     path: '/notifications',
     waitFor: 'Deployment failed',
+    navItem: true,
+    link: false,
   },
-  { name: 'e2e-tests', path: '/e2e-Tests', waitFor: 'Welcome to e2e-Tests!' },
+  {
+    name: 'e2e-tests',
+    path: '/e2e-Tests',
+    waitFor: 'Welcome to e2e-Tests!',
+    navItem: false,
+    link: false,
+  },
 ];
 
-const screenshotDir = `${__dirname}/../screenshots`;
+// The apps use the operating system's UI font by default, which differs
+// between machines and changes the layout of the screenshots. The tests use
+// the same bundled font everywhere instead.
+const fontFile = require.resolve(
+  '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2',
+);
+const fontUrl = '/__e2e-tests__/font.woff2';
+const fontFamily = 'E2E Tests Font';
+const fontStyles = `
+  @font-face {
+    font-family: '${fontFamily}';
+    font-weight: 100 900;
+    src: url('${fontUrl}') format('woff2');
+  }
+  *, *::before, *::after {
+    font-family: '${fontFamily}', sans-serif !important;
+  }
+`;
 
 for (const theme of themes) {
   test.describe(`${theme.id} theme`, () => {
     test.beforeEach(async ({ page }) => {
-      // The app theme API reads the selected theme from local storage.
-      await page.addInitScript(themeId => {
-        window.localStorage.setItem('theme', themeId);
-      }, theme.id);
+      // Dates and relative times on the pages are based on this time.
+      await page.clock.setFixedTime(new Date('2026-01-15T10:00:00Z'));
+
+      await page.route(`**${fontUrl}`, route =>
+        route.fulfill({ path: fontFile, contentType: 'font/woff2' }),
+      );
+
+      await page.addInitScript(
+        ({ themeId, styles }) => {
+          // The app theme API reads the selected theme from local storage.
+          window.localStorage.setItem('theme', themeId);
+
+          document.addEventListener('DOMContentLoaded', () => {
+            const style = document.createElement('style');
+            style.textContent = styles;
+            document.head.appendChild(style);
+          });
+        },
+        { themeId: theme.id, styles: fontStyles },
+      );
     });
 
-    for (const { name, path, waitFor } of pages) {
-      test(`${name} page`, async ({ page }, testInfo) => {
+    for (const { name, path, waitFor, navItem, link } of pages) {
+      test(`${name} page`, async ({ page }) => {
         await page.goto(path);
         await expect(page.getByText(waitFor).first()).toBeVisible();
 
@@ -67,18 +162,42 @@ for (const theme of themes) {
         await expect(body).toHaveAttribute('data-theme-mode', theme.mode);
         await expect(body).toHaveAttribute('data-theme-name', theme.name);
 
-        // Give lazy loaded styles and images a moment to settle.
-        await page.waitForLoadState('networkidle');
+        // The screenshot comparison tolerates small differences so that font
+        // rendering does not break it, which can hide a change of a color
+        // that only covers a few pixels. These checks catch those exactly.
+        const { colors } = theme;
+        await expect(body).toHaveCSS('background-color', colors.background);
+        await expect(body).toHaveCSS('color', colors.text);
+        expect(
+          await body.evaluate(el =>
+            window
+              .getComputedStyle(el)
+              .getPropertyValue('--bui-accent-bg')
+              .trim(),
+          ),
+        ).toBe(colors.accent);
+        if (navItem) {
+          await expect(
+            page.locator('nav [aria-current="page"]').first(),
+          ).toHaveCSS('border-left-color', colors.navIndicator);
+        }
+        if (link) {
+          await expect(
+            page.getByRole('link', { name: 'Example Website' }).first(),
+          ).toHaveCSS('color', colors.link);
+        }
 
-        const screenshotPath = `${screenshotDir}/${theme.id}/${name}.png`;
-        await page.screenshot({
-          path: screenshotPath,
+        // Wait for lazy loaded styles, images and the bundled font.
+        await page.waitForLoadState('networkidle');
+        const fontLoaded = await page.evaluate(async family => {
+          await document.fonts.load(`16px '${family}'`);
+          await document.fonts.ready;
+          return document.fonts.check(`16px '${family}'`);
+        }, fontFamily);
+        expect(fontLoaded).toBe(true);
+
+        await expect(page).toHaveScreenshot([theme.id, `${name}.png`], {
           fullPage: true,
-          animations: 'disabled',
-        });
-        await testInfo.attach(`${theme.id}-${name}`, {
-          path: screenshotPath,
-          contentType: 'image/png',
         });
       });
     }

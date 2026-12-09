@@ -67,6 +67,7 @@
     "@backstage/plugin-search-common": "^1.2.27",
     "@backstage/plugin-search-react": "^1.12.0",
     "@backstage/plugin-user-settings": "^0.9.9",
+    "@fontsource-variable/inter": "^5.3.1",
     "@playwright/test": "1.65.2",
     "@testing-library/dom": "^10.0.0",
     "@testing-library/jest-dom": "^6.0.0",

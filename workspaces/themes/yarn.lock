@@ -481,6 +481,7 @@ __metadata:
     "@backstage/plugin-user-settings": "npm:^0.9.9"
     "@backstage/theme": "npm:^0.7.4"
     "@backstage/ui": "npm:^0.20.0"
+    "@fontsource-variable/inter": "npm:^5.3.1"
     "@playwright/test": "npm:1.65.2"
     "@testing-library/dom": "npm:^10.0.0"
     "@testing-library/jest-dom": "npm:^6.0.0"
@@ -2899,6 +2900,13 @@ __metadata:
   version: 8.57.1
   resolution: "@eslint/js@npm:8.57.1"
   checksum: 10/7562b21be10c2adbfa4aa5bb2eccec2cb9ac649a3569560742202c8d1cb6c931ce634937a2f0f551e078403a1c1285d6c2c0aa345dafc986149665cd69fe8b59
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/inter@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/inter@npm:5.3.1"
+  checksum: 10/7c55685128aaec40d2ea21e64c499f20cada03670fd1e110bae41f1cfdcb7e12c63991ad69bf95a40162cbb94c3ea04d0dfd5a25f9437f58f9d2661f71bd3490
   languageName: node
   linkType: hard
 
