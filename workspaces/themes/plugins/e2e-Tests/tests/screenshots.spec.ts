@@ -92,6 +92,7 @@ const themes = [
       accent: '#0000cc',
       link: 'rgb(0, 0, 204)',
       navIndicator: 'rgb(0, 0, 204)',
+      sidebarBorder: 'rgb(0, 0, 0)',
     },
   },
   {
@@ -104,6 +105,7 @@ const themes = [
       accent: '#ffff00',
       link: 'rgb(255, 255, 0)',
       navIndicator: 'rgb(255, 255, 0)',
+      sidebarBorder: 'rgb(255, 255, 255)',
     },
   },
 ];
@@ -225,6 +227,17 @@ for (const theme of themes) {
               .trim(),
           ),
         ).toBe(colors.accent);
+        // Only the high contrast themes separate the sidebar with a border.
+        const sidebar = page.locator('[class*="BackstageSidebar-drawer-"]');
+        if ('sidebarBorder' in colors) {
+          await expect(sidebar).toHaveCSS('border-right-width', '1px');
+          await expect(sidebar).toHaveCSS(
+            'border-right-color',
+            colors.sidebarBorder,
+          );
+        } else {
+          await expect(sidebar).toHaveCSS('border-right-width', '0px');
+        }
         if (navItem) {
           await expect(
             page.locator('nav [aria-current="page"]').first(),

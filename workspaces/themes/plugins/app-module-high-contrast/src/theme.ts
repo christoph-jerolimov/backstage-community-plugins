@@ -112,6 +112,15 @@ function createHighContrastTheme(variant: Variant): UnifiedTheme {
         },
       },
     }),
+    components: {
+      // The sidebar has the same background as the page content, so a border
+      // separates the two.
+      BackstageSidebar: {
+        styleOverrides: {
+          drawer: { borderRight: `1px solid ${c.border}` },
+        },
+      },
+    },
     defaultPageTheme: 'home',
     pageTheme: {
       home: pageTheme,

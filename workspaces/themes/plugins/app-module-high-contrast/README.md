@@ -6,7 +6,7 @@ The themes are meant for users who need stronger contrast:
 
 - All text has a contrast ratio of at least 7:1 against the background, the WCAG AAA level.
 - Keyboard focus is shown with a thick outline.
-- Cards are outlined, and links outside of the sidebar are underlined.
+- The sidebar and cards are outlined, and links outside of the sidebar are underlined.
 
 ## Screenshots
 

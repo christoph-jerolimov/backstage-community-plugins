@@ -82,6 +82,12 @@ describe('appModuleHighContrast', () => {
       expect(muiTheme.palette.background.default).toBe(colors.background);
       expect(muiTheme.palette.text.primary).toBe(colors.text);
       expect(muiTheme.palette.primary.main).toBe(colors.accent);
+
+      // The sidebar is separated from the page content by a border.
+      const v4Theme = unifiedTheme.getTheme('v4') as any;
+      expect(v4Theme.overrides.BackstageSidebar.drawer.borderRight).toBe(
+        `1px solid ${colors.border}`,
+      );
     },
   );
 

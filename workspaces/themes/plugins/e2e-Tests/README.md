@@ -12,7 +12,7 @@ There is no backend. The dev app replaces the catalog, search and notifications 
 
 Run `yarn test:e2e` in the workspace root. The tests start the dev app and compare a full-page screenshot of the catalog, entity, search, settings, notifications and e2e-Tests pages in each theme (the default light and dark themes, Dracula, Solarized Light and Dark, and High Contrast Light and Dark) against the screenshots in [`screenshots`](./screenshots).
 
-The screenshots are committed. After an intended visual change, run `yarn test:e2e:update` and commit the updated files. CI only compares and never writes them.
+The screenshots are committed. After an intended visual change, run `yarn test:e2e:update` and commit the updated files. It rewrites all screenshots, also those that differ by less than the comparison tolerance. CI only compares and never writes them.
 
 To keep the comparison stable on different machines and in CI:
 
