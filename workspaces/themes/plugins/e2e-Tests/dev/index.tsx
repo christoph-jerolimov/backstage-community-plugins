@@ -15,7 +15,27 @@
  */
 
 import { createDevApp } from '@backstage/frontend-dev-utils';
+import catalogPlugin from '@backstage/plugin-catalog/alpha';
+import notificationsPlugin from '@backstage/plugin-notifications/alpha';
+import searchPlugin from '@backstage/plugin-search/alpha';
+import userSettingsPlugin from '@backstage/plugin-user-settings/alpha';
+import appModuleDracula from '@backstage-community/plugin-app-module-dracula';
 
 import plugin from '../src';
+import { catalogMockModule } from './mocks/catalog';
+import { notificationsMockModule } from './mocks/notifications';
+import { searchMockModule } from './mocks/search';
 
-createDevApp({ features: [plugin] });
+createDevApp({
+  features: [
+    plugin,
+    appModuleDracula,
+    catalogPlugin,
+    catalogMockModule,
+    searchPlugin,
+    searchMockModule,
+    userSettingsPlugin,
+    notificationsPlugin,
+    notificationsMockModule,
+  ],
+});

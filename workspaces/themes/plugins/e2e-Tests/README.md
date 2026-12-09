@@ -1,20 +1,15 @@
 # e2e-Tests
 
-Welcome to the e2e-Tests plugin!
+A private plugin with a dev app and Playwright tests for the themes in this workspace.
 
-_This plugin was created through the Backstage CLI_
+## Dev app
 
-## Getting started
+Run `yarn start` in this directory to start a dev app on [localhost:3000](http://localhost:3000). It includes the catalog, search, settings and notifications plugins, and registers the Dracula theme from `@backstage-community/plugin-app-module-dracula`.
 
-Your plugin has been added to the app in this repository, meaning you'll be able
-to access it by running `yarn start` in the root directory, and then navigating
-to [/e2e-Tests](http://localhost:3000/e2e-Tests).
+There is no backend. The dev app replaces the catalog, search and notifications APIs with in-memory mocks that hold sample data, see [`dev/mocks`](./dev/mocks).
 
-This plugin is built with Backstage's [frontend
-system](https://backstage.io/docs/frontend-system/architecture/index), and you
-can find more information about building plugins in the [plugin builder
-documentation](https://backstage.io/docs/frontend-system/building-plugins/index).
+## E2E tests
 
-You can also serve the plugin in isolation by running `yarn start` in the plugin directory.
-This method of serving the plugin provides quicker iteration speed and a faster startup and hot reloads.
-It is only meant for local development, and the setup for it can be found inside the [/dev](./dev) directory.
+Run `yarn test:e2e` in the workspace root. The tests start the dev app and take a full-page screenshot of the catalog, entity, search, settings, notifications and e2e-Tests pages in the light, dark and Dracula themes.
+
+Screenshots are saved to `screenshots/<theme>/<page>.png` in this directory and attached to the HTML report in `e2e-test-report`. Both are ignored by git.
