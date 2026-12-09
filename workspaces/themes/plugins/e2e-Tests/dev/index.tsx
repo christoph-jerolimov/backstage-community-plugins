@@ -20,6 +20,8 @@ import notificationsPlugin from '@backstage/plugin-notifications/alpha';
 import searchPlugin from '@backstage/plugin-search/alpha';
 import userSettingsPlugin from '@backstage/plugin-user-settings/alpha';
 import appModuleDracula from '@backstage-community/plugin-app-module-dracula';
+import appModuleHighContrast from '@backstage-community/plugin-app-module-high-contrast';
+import appModuleSolarized from '@backstage-community/plugin-app-module-solarized';
 
 import plugin from '../src';
 import { catalogMockModule } from './mocks/catalog';
@@ -30,6 +32,8 @@ createDevApp({
   features: [
     plugin,
     appModuleDracula,
+    appModuleSolarized,
+    appModuleHighContrast,
     catalogPlugin,
     catalogMockModule,
     searchPlugin,

@@ -18,7 +18,8 @@ import { expect, test } from '@playwright/test';
 
 /**
  * The themes to take screenshots in. `light` and `dark` are the default
- * Backstage themes, `dracula` is registered by the Dracula app module.
+ * Backstage themes, the others are registered by the app modules in this
+ * workspace.
  */
 const themes = [
   {
@@ -55,6 +56,54 @@ const themes = [
       accent: '#bd93f9',
       link: 'rgb(189, 147, 249)',
       navIndicator: 'rgb(189, 147, 249)',
+    },
+  },
+  {
+    id: 'solarized-light',
+    mode: 'light',
+    name: 'solarized-light',
+    colors: {
+      background: 'rgb(253, 246, 227)',
+      text: 'rgb(88, 110, 117)',
+      accent: '#268bd2',
+      link: 'rgb(38, 139, 210)',
+      navIndicator: 'rgb(181, 137, 0)',
+    },
+  },
+  {
+    id: 'solarized-dark',
+    mode: 'dark',
+    name: 'solarized-dark',
+    colors: {
+      background: 'rgb(0, 43, 54)',
+      text: 'rgb(147, 161, 161)',
+      accent: '#268bd2',
+      link: 'rgb(38, 139, 210)',
+      navIndicator: 'rgb(181, 137, 0)',
+    },
+  },
+  {
+    id: 'high-contrast-light',
+    mode: 'light',
+    name: 'high-contrast-light',
+    colors: {
+      background: 'rgb(255, 255, 255)',
+      text: 'rgb(0, 0, 0)',
+      accent: '#0000cc',
+      link: 'rgb(0, 0, 204)',
+      navIndicator: 'rgb(0, 0, 204)',
+    },
+  },
+  {
+    id: 'high-contrast-dark',
+    mode: 'dark',
+    name: 'high-contrast-dark',
+    colors: {
+      background: 'rgb(0, 0, 0)',
+      text: 'rgb(255, 255, 255)',
+      accent: '#ffff00',
+      link: 'rgb(255, 255, 0)',
+      navIndicator: 'rgb(255, 255, 0)',
     },
   },
 ];

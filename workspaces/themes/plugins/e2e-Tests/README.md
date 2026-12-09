@@ -4,13 +4,13 @@ A private plugin with a dev app and Playwright tests for the themes in this work
 
 ## Dev app
 
-Run `yarn start` in this directory to start a dev app on [localhost:3000](http://localhost:3000). It includes the catalog, search, settings and notifications plugins, and registers the Dracula theme from `@backstage-community/plugin-app-module-dracula`.
+Run `yarn start` in this directory to start a dev app on [localhost:3000](http://localhost:3000). It includes the catalog, search, settings and notifications plugins, and registers the Dracula, Solarized and High Contrast themes from the app modules in this workspace.
 
 There is no backend. The dev app replaces the catalog, search and notifications APIs with in-memory mocks that hold sample data, see [`dev/mocks`](./dev/mocks).
 
 ## E2E tests
 
-Run `yarn test:e2e` in the workspace root. The tests start the dev app and compare a full-page screenshot of the catalog, entity, search, settings, notifications and e2e-Tests pages in the light, dark and Dracula themes against the screenshots in [`screenshots`](./screenshots).
+Run `yarn test:e2e` in the workspace root. The tests start the dev app and compare a full-page screenshot of the catalog, entity, search, settings, notifications and e2e-Tests pages in each theme (the default light and dark themes, Dracula, Solarized Light and Dark, and High Contrast Light and Dark) against the screenshots in [`screenshots`](./screenshots).
 
 The screenshots are committed. After an intended visual change, run `yarn test:e2e:update` and commit the updated files. CI only compares and never writes them.
 
