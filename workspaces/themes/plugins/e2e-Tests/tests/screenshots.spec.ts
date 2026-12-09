@@ -93,6 +93,7 @@ const themes = [
       link: 'rgb(0, 0, 204)',
       navIndicator: 'rgb(0, 0, 204)',
       sidebarBorder: 'rgb(0, 0, 0)',
+      navIndicatorWidth: '6px',
     },
   },
   {
@@ -106,6 +107,7 @@ const themes = [
       link: 'rgb(255, 255, 0)',
       navIndicator: 'rgb(255, 255, 0)',
       sidebarBorder: 'rgb(255, 255, 255)',
+      navIndicatorWidth: '6px',
     },
   },
 ];
@@ -239,9 +241,17 @@ for (const theme of themes) {
           await expect(sidebar).toHaveCSS('border-right-width', '0px');
         }
         if (navItem) {
-          await expect(
-            page.locator('nav [aria-current="page"]').first(),
-          ).toHaveCSS('border-left-color', colors.navIndicator);
+          const selectedItem = page
+            .locator('nav [aria-current="page"]')
+            .first();
+          await expect(selectedItem).toHaveCSS(
+            'border-left-color',
+            colors.navIndicator,
+          );
+          await expect(selectedItem).toHaveCSS(
+            'border-left-width',
+            'navIndicatorWidth' in colors ? colors.navIndicatorWidth : '3px',
+          );
         }
         if (link) {
           await expect(

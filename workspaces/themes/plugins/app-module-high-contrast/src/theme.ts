@@ -65,6 +65,12 @@ export const highContrastColors = {
 
 type Variant = keyof typeof highContrastColors;
 
+/**
+ * The width of the indicator for the selected sidebar item, in pixels. The
+ * default Backstage themes use 3 pixels.
+ */
+const selectedIndicatorWidth = 6;
+
 function createHighContrastTheme(variant: Variant): UnifiedTheme {
   const c = highContrastColors[variant];
   const base = variant === 'light' ? palettes.light : palettes.dark;
@@ -118,6 +124,17 @@ function createHighContrastTheme(variant: Variant): UnifiedTheme {
       BackstageSidebar: {
         styleOverrides: {
           drawer: { borderRight: `1px solid ${c.border}` },
+        },
+      },
+      // A wider indicator for the selected sidebar item. The icon and the
+      // collapsed item are moved by the same width, so they stay aligned.
+      BackstageSidebarItem: {
+        styleOverrides: {
+          selected: {
+            '&$root': { borderLeftWidth: selectedIndicatorWidth },
+            '& $closedItemIcon': { paddingRight: selectedIndicatorWidth },
+            '& $iconContainer': { marginLeft: -selectedIndicatorWidth },
+          },
         },
       },
     },

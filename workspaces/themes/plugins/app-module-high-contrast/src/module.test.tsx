@@ -88,6 +88,10 @@ describe('appModuleHighContrast', () => {
       expect(v4Theme.overrides.BackstageSidebar.drawer.borderRight).toBe(
         `1px solid ${colors.border}`,
       );
+      // The selected sidebar item has a wider indicator.
+      expect(v4Theme.overrides.BackstageSidebarItem.selected['&$root']).toEqual(
+        { borderLeftWidth: 6 },
+      );
     },
   );
 
