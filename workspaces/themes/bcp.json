@@ -1,0 +1,5 @@
+{
+  "autoVersionBump": false,
+  "knipReports": false,
+  "playwrightTests": true
+}
