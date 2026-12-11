@@ -37,7 +37,7 @@ export const nexusRepositoryManagerMessages = {
   entityContent: {
     title: 'Build Artifacts',
   },
-};
+} as const;
 
 /**
  * Translation reference for Nexus Repository Manager plugin
