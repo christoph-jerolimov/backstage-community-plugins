@@ -1,0 +1,8 @@
+app:
+  title: Themes Dev App
+  baseUrl: http://localhost:3000
+
+# There is no backend in this workspace. The dev app uses mock APIs instead,
+# but some plugins still read this value.
+backend:
+  baseUrl: http://localhost:7007
