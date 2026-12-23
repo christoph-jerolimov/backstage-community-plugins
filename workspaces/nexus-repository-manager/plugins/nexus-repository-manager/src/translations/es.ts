@@ -23,6 +23,7 @@ import { nexusRepositoryManagerTranslationRef } from './ref';
  */
 const nexusRepositoryManagerTranslationEs = createTranslationMessages({
   ref: nexusRepositoryManagerTranslationRef,
+  full: true,
   messages: {
     'table.title': 'Administrador del repositorio de Nexus: {{title}}',
     'table.labelRowsSelect': 'Filas',

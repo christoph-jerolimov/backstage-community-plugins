@@ -23,6 +23,7 @@ import { nexusRepositoryManagerTranslationRef } from './ref';
  */
 const nexusRepositoryManagerTranslationFr = createTranslationMessages({
   ref: nexusRepositoryManagerTranslationRef,
+  full: true,
   messages: {
     'table.title': 'Gestionnaire de référentiel Nexus : {{title}}',
     'table.labelRowsSelect': 'Rangées',

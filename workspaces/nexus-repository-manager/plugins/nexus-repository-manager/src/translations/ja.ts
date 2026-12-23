@@ -23,6 +23,7 @@ import { nexusRepositoryManagerTranslationRef } from './ref';
  */
 const nexusRepositoryManagerTranslationJa = createTranslationMessages({
   ref: nexusRepositoryManagerTranslationRef,
+  full: true,
   messages: {
     'table.title': 'Nexus Repository Manager: {{title}}',
     'table.labelRowsSelect': '行',

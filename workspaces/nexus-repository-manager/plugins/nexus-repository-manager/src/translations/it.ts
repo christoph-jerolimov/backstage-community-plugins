@@ -23,6 +23,7 @@ import { nexusRepositoryManagerTranslationRef } from './ref';
  */
 const nexusRepositoryManagerTranslationIt = createTranslationMessages({
   ref: nexusRepositoryManagerTranslationRef,
+  full: true,
   messages: {
     'table.title': 'Gestore del repository Nexus: {{title}}',
     'table.labelRowsSelect': 'Righe',
